@@ -320,11 +320,12 @@
 
     $fallback.hidden = true;
     map = window.L.map("map", {
-      center: [30.0002, 117.9953],
+      center: [30.0020, 117.9897],
       zoom: 16,
       minZoom: 10,
       maxZoom: 18,
-      zoomControl: false
+      zoomControl: false,
+      fadeAnimation: false
     });
 
     window.L.tileLayer(
