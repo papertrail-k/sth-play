@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffefa">
+  <meta name="description" content="不爬黄山，专攻宏村与徽州绝美古村落、地道徽菜与避雷攻略的交互地图。">
+  <title>宏村慢游地图 · 不爬黄山古村美食攻略</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <aside aria-label="地点筛选与列表">
+      <div class="head">
+        <header>
+          <div class="title-wrap">
+            <h1>宏村慢游地图</h1>
+            <small>不爬黄山 · 徽州古村美景与美食攻略</small>
+          </div>
+          <button type="button" class="guide-btn" id="open-guide">攻略与行程</button>
+        </header>
+
+        <div class="tools">
+          <input id="query" type="search" placeholder="搜景点、餐厅、臭鳜鱼、机位…" autocomplete="off" aria-label="搜索地点">
+          <select id="cat" aria-label="按类别筛选">
+            <option value="">全部类别</option>
+          </select>
+          <select id="area" aria-label="按片区筛选">
+            <option value="">全部片区</option>
+          </select>
+        </div>
+
+        <div class="summary">
+          <span id="summary-text">加载中…</span>
+          <button type="button" class="summary-reset" id="reset-filters" hidden>重置</button>
+        </div>
+
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="list" id="list" aria-label="地点列表"></div>
+    </aside>
+
+    <div class="stage">
+      <div class="quick" id="quick" aria-label="快捷区域跳转"></div>
+      <div id="map" aria-label="宏村及徽州古村美食美景分布图"></div>
+      <div class="map-fallback" id="map-fallback">正在加载高德地图底图…</div>
+      <button type="button" class="route-chip" id="route-toggle" aria-pressed="true" title="显示或隐藏推荐漫步路线">
+        <span class="route-swatch" aria-hidden="true"></span>
+        <span>推荐漫步路线</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Travel Guide Slide-over Drawer -->
+  <div class="guide-backdrop" id="guide-backdrop"></div>
+  <section class="guide-drawer" id="guide-drawer" aria-hidden="true" aria-label="不爬黄山宏村旅游攻略">
+    <div class="guide-head">
+      <div>
+        <h2>不爬黄山 · 宏村慢游攻略</h2>
+        <p>点下方任意圆标标签，直接飞到地图对应标点</p>
+      </div>
+      <button type="button" class="guide-close" id="close-guide" aria-label="关闭攻略">&times;</button>
+    </div>
+
+    <div class="guide-tabs" role="tablist">
+      <button type="button" class="guide-tab is-active" data-tab="itinerary" role="tab">推荐行程</button>
+      <button type="button" class="guide-tab" data-tab="food" role="tab">美食避雷</button>
+      <button type="button" class="guide-tab" data-tab="photo" role="tab">出片机位</button>
+      <button type="button" class="guide-tab" data-tab="tips" role="tab">交通门票</button>
+    </div>
+
+    <div class="guide-body">
+      <!-- Tab 1: Itinerary -->
+      <div class="guide-panel is-active" data-panel="itinerary">
+        <div class="g-note">
+          <b>核心思路：完全不爬黄山风景区</b>，把体力留给清晨薄雾、百年雕花老宅、水上水杉林、田园咖啡与地道徽菜。高铁首选<b>黟县东站</b>，25 分钟直达宏村。
+        </div>
+
+        <div class="g-card">
+          <h3>Day 1 · 抵达宏村：水墨古村与月沼夜景</h3>
+          <p>中午抵站直奔宏村入住村内老宅，避开正午暴晒，下午沿南湖—书院—水圳慢逛，傍晚去二楼咖啡馆/茶馆等蓝调时刻月沼亮红灯笼，晚餐吃正宗臭鳜鱼。</p>
+          <div class="jump-chips">
+            <button type="button" class="jump-chip" data-jump="44"><span class="jump-num">44</span>黟县东站</button>
+            <button type="button" class="jump-chip" data-jump="41"><span class="jump-num">41</span>住宏村村内</button>
+            <button type="button" class="jump-chip" data-jump="1"><span class="jump-num">1</span>南湖画桥</button>
+            <button type="button" class="jump-chip" data-jump="2"><span class="jump-num">2</span>南湖书院</button>
+            <button type="button" class="jump-chip" data-jump="36"><span class="jump-num">36</span>旧时光咖啡</button>
+            <button type="button" class="jump-chip" data-jump="3"><span class="jump-num">3</span>月沼夜景</button>
+            <button type="button" class="jump-chip" data-jump="21"><span class="jump-num">21</span>添灯食堂</button>
+          </div>
+        </div>
+
+        <div class="g-card">
+          <h3>Day 2 · 无人晨雾 + 卢村 / 塔川 / 奇墅湖微度假</h3>
+          <p><b>06:30 早起</b>独享无旅行团的南湖晨雾与月沼倒影，上午细看承志堂木雕；下午在南门租小电驴或拼车，轻松串联 2–4 公里内的卢村木雕楼、塔川田园、稻田咖啡与奇墅湖日落。</p>
+          <div class="jump-chips">
+            <button type="button" class="jump-chip" data-jump="5"><span class="jump-num">5</span>承志堂</button>
+            <button type="button" class="jump-chip" data-jump="9"><span class="jump-num">9</span>卢村木雕楼</button>
+            <button type="button" class="jump-chip" data-jump="11"><span class="jump-num">11</span>塔川古村</button>
+            <button type="button" class="jump-chip" data-jump="38"><span class="jump-num">38</span>乌桕桕咖啡</button>
+            <button type="button" class="jump-chip" data-jump="13"><span class="jump-num">13</span>木坑竹海</button>
+            <button type="button" class="jump-chip" data-jump="12"><span class="jump-num">12</span>奇墅湖日落</button>
+          </div>
+        </div>
+
+        <div class="g-card">
+          <h3>Day 3（可选深化）· 碧山文艺村 + 西递 / 南屏 / 屯溪收官</h3>
+          <p>上午去安静松弛的碧山村逛百年祠堂书店与工销社；下午二选一：喜欢世界遗产大宅去<b>西递</b>，喜欢复古胶片深巷去<b>南屏</b>。若从黄山北站返程，还可顺路逛<b>呈坎</b>或去<b>屯溪老街</b>大吃一顿买现烤烧饼！</p>
+          <div class="jump-chips">
+            <button type="button" class="jump-chip" data-jump="15"><span class="jump-num">15</span>碧山书局</button>
+            <button type="button" class="jump-chip" data-jump="39"><span class="jump-num">39</span>狗窝酒吧</button>
+            <button type="button" class="jump-chip" data-jump="14"><span class="jump-num">14</span>西递古村</button>
+            <button type="button" class="jump-chip" data-jump="16"><span class="jump-num">16</span>南屏古村</button>
+            <button type="button" class="jump-chip" data-jump="18"><span class="jump-num">18</span>呈坎八卦村</button>
+            <button type="button" class="jump-chip" data-jump="19"><span class="jump-num">19</span>屯溪老街</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Food & Pitfalls -->
+      <div class="guide-panel" data-panel="food">
+        <div class="g-card">
+          <h3>必吃 6 大徽州灵魂味道</h3>
+          <ul>
+            <li><b>红烧臭鳜鱼</b>：闻着微发酵，入口是紧实鲜嫩的“蒜瓣肉”，每顿徽菜几乎必点。</li>
+            <li><b>虎皮毛豆腐</b>：带白毛的发酵豆腐铁板煎到金黄酥脆，一定要趁热蘸当地辣酱。</li>
+            <li><b>炭火黄山烧饼（蟹壳黄）</b>：梅干菜五花肉馅，认准炉边刚烤出来烫手的（¥3–5/个）。</li>
+            <li><b>刀板香 &amp; 笋干烧肉</b>：咸肉蒸樟木板不油腻，山区笋干吸满肉汁极其下饭。</li>
+            <li><b>石耳炖土鸡</b>：皖南山珍配老母鸡慢炖，汤清味鲜，配重口主菜刚好解腻。</li>
+            <li><b>鸡汤小馄饨 + 挞粿 + 乌米饭</b>：老街与古巷里的碳水快乐。</li>
+          </ul>
+          <div class="jump-chips">
+            <button type="button" class="jump-chip" data-jump="21"><span class="jump-num">21</span>添灯食堂</button>
+            <button type="button" class="jump-chip" data-jump="22"><span class="jump-num">22</span>居善堂私厨</button>
+            <button type="button" class="jump-chip" data-jump="30"><span class="jump-num">30</span>现煎毛豆腐</button>
+            <button type="button" class="jump-chip" data-jump="31"><span class="jump-num">31</span>现烤烧饼</button>
+            <button type="button" class="jump-chip" data-jump="33"><span class="jump-num">33</span>汪一挑馄饨</button>
+            <button type="button" class="jump-chip" data-jump="34"><span class="jump-num">34</span>好再来烧饼</button>
+          </div>
+        </div>
+
+        <div class="g-note">
+          <b>小红书实测避雷 4 条：</b><br>
+          1. <b>拒绝路边拉客饭馆</b>：村口或小巷热情拉你去某某私房菜的大姐大爷，多为高抽成团餐，味道一般。<br>
+          2. <b>点菜务必说“少油少盐”</b>：传统徽菜偏重油重色重盐，提前交代口味会舒服很多。<br>
+          3. <b>错峰吃饭</b>：12:00–13:30 旅游团扎堆，热门店（如添灯食堂）建议 11:20 前到。<br>
+          4. <b>早起自带小零食</b>：清晨 6:30–7:30 拍晨雾时村里多数早餐铺未开，备点干粮更从容。
+        </div>
+      </div>
+
+      <!-- Tab 3: Photo Spots -->
+      <div class="guide-panel" data-panel="photo">
+        <div class="g-card">
+          <h3>7 大公认神仙出片机位</h3>
+          <ul>
+            <li><b>南湖画桥（06:30–07:30）</b>：清晨薄雾+平静水面，穿浅色/红/新中式走上画桥绝美。</li>
+            <li><b>旧时光咖啡馆二楼窗口</b>：框景俯拍整片半月形月沼与马头墙，不用抢路边人头。</li>
+            <li><b>月沼正北台阶（19:30–20:30）</b>：天未全黑的蓝调时刻，红灯笼与白墙倒影最惊艳。</li>
+            <li><b>奇墅湖水杉林栈道</b>：日出薄雾或傍晚落日，自带仙气森系电影滤镜。</li>
+            <li><b>卢村观景台 &amp; 木雕楼</b>：免费俯拍徽州村落层次，室内借雕花木窗拍人物剪影。</li>
+            <li><b>碧山书局二楼回廊</b>：百年祠堂书海配老木窗，文艺清冷感直接拉满。</li>
+            <li><b>南屏七十二深巷</b>：高墙窄巷与旧时代标语，几乎零游客，复古胶片风宝地。</li>
+          </ul>
+          <div class="jump-chips">
+            <button type="button" class="jump-chip" data-jump="1"><span class="jump-num">1</span>南湖画桥</button>
+            <button type="button" class="jump-chip" data-jump="36"><span class="jump-num">36</span>旧时光二楼</button>
+            <button type="button" class="jump-chip" data-jump="3"><span class="jump-num">3</span>月沼夜景</button>
+            <button type="button" class="jump-chip" data-jump="12"><span class="jump-num">12</span>奇墅湖水杉</button>
+            <button type="button" class="jump-chip" data-jump="10"><span class="jump-num">10</span>卢村观景台</button>
+            <button type="button" class="jump-chip" data-jump="15"><span class="jump-num">15</span>碧山书局</button>
+            <button type="button" class="jump-chip" data-jump="16"><span class="jump-num">16</span>南屏深巷</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Transport & Tickets -->
+      <div class="guide-panel" data-panel="tips">
+        <div class="g-card">
+          <h3>高铁与村间交通</h3>
+          <ul>
+            <li><b>首选黟县东站</b>：距宏村仅 25–30 分钟车程，出站坐 10 路公交或网约车最省心。</li>
+            <li><b>次选黄山北站</b>：全国车次最全，出站右转客运中心坐宏村直达大巴（约 1.5 小时，¥30–33）。<b>切勿坐站口拉客黑车。</b></li>
+            <li><b>宏村 ↔ 卢村 / 塔川 / 奇墅湖</b>：都在 2–4 公里内，在宏村南门租小电驴或打车几分钟即达，最自由！</li>
+            <li><b>宏村 ↔ 西递 / 碧山 / 南屏</b>：公交班次较少，建议打网约车、拼车或包半天车。</li>
+          </ul>
+        </div>
+
+        <div class="g-card">
+          <h3>门票机制与最佳季节</h3>
+          <ul>
+            <li><b>宏村门票 3 天有效</b>：旺季（3–11 月）线上预订约 ¥94，淡季（12–2 月）约 ¥80；全日制本科及以下学生半价。入园录身份证/人脸后 <b>3 天内不限次进出</b>。</li>
+            <li><b>碧山村免费</b>，屯溪老街、黎阳 in 巷、奇墅湖、卢村观景台均免费。</li>
+            <li><b>最美季节</b>：3–4 月油菜花配白墙；5–9 月烟雨微凉逛竹海；10 月底–11 月中塔川红叶巅峰；冬季淡季人最少、遇雪绝美。</li>
+            <li><b>住村内贴士</b>：青石板路拖大箱子较颠，建议轻装，并提前联系客栈老板到南门接行李。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
